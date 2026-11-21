@@ -40,8 +40,8 @@
 
 #include "dfx-au-utilities.h"
 
-#include <AudioToolbox/AudioUnitUtilities.h>  // for AUEventListenerNotify and AUParameterListenerNotify
-#include <CoreServices/CoreServices.h>  // for UTCreateStringForOSType
+#include <AudioToolbox/AudioUnitUtilities.h>  // AUEventListenerNotify and AUParameterListenerNotify
+#include <CoreFoundation/CoreFoundation.h>  // CFSwapInt32HostToBig
 
 
 #pragma mark -
@@ -337,6 +337,15 @@ Boolean CFAUOtherPluginDescArrayEqualCallBack(void const* inDesc1, void const* i
 }
 
 //-----------------------------------------------------------------------------
+// replacement for deprecated system API UTCreateStringForOSType
+CFStringRef CreateCFStringForOSType(OSType inOSType);
+CFStringRef CreateCFStringForOSType(OSType inOSType)
+{
+	inOSType = CFSwapInt32HostToBig(inOSType);
+	return CFStringCreateWithBytes(kCFAllocatorDefault, (UInt8*)&inOSType, sizeof(inOSType), kCFStringEncodingMacRoman, false);
+}
+
+//-----------------------------------------------------------------------------
 // This function is called when someone wants to get a description of 
 // a particular item (an AudioUnitOtherPluginDesc) as though it were a CF type.  
 // That happens, for example, when using CFShow().  
@@ -372,9 +381,9 @@ CFStringRef CFAUOtherPluginDescArrayCopyDescriptionCallBack(void const* inDesc)
 			break;
 	}
 
-	CFStringRef const typeString = UTCreateStringForOSType(desc->plugin.mType);
-	CFStringRef const subTypeString = UTCreateStringForOSType(desc->plugin.mSubType);
-	CFStringRef const manufacturerString = UTCreateStringForOSType(desc->plugin.mManufacturer);
+	CFStringRef const typeString = CreateCFStringForOSType(desc->plugin.mType);
+	CFStringRef const subTypeString = CreateCFStringForOSType(desc->plugin.mSubType);
+	CFStringRef const manufacturerString = CreateCFStringForOSType(desc->plugin.mManufacturer);
 	descriptionString = CFStringCreateWithFormat(kCFAllocatorDefault, NULL, 
 												 CFSTR("AudioUnitOtherPluginDesc:\nplugin format = %@\ntype ID = %@\nsub-type ID = %@\nmanufacturer ID = %@"), 
 												 pluginFormatString, typeString, subTypeString, manufacturerString);
