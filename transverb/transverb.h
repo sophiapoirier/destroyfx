@@ -125,13 +125,13 @@ protected:
 
 private:
   static constexpr size_t kNumPresets = 16;
+  static constexpr size_t kRandomPresetIndex = kNumPresets - 1;
 
   void initPresets();
   auto& speedModeStateFromPropertyID(dfx::PropertyID inPropertyID) {
     return speedModeStates.at(dfx::TV::speedModePropertyIDToIndex(inPropertyID));
   }
 
-  size_t randomPresetIndex {};
   std::array<uint32_t, dfx::TV::kNumDelays> speedModeStates {};
 };
 

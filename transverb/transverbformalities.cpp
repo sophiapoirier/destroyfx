@@ -391,8 +391,7 @@ void Transverb::initPresets() {
 */
 
 	// special randomizing "preset"
-	randomPresetIndex = getnumpresets() - 1;
-	setpresetname(randomPresetIndex, "random");
+	setpresetname(kRandomPresetIndex, "random");
 }
 
 //-----------------------------------------------------------------------------
@@ -403,7 +402,7 @@ bool Transverb::loadpreset(size_t index) noexcept DFX_RT_ATTR
 		return false;
 	}
 
-	if (index == randomPresetIndex)
+	if (index == kRandomPresetIndex)
 	{
 		randomizeparameters();
 		return true;
