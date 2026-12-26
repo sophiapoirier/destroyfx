@@ -75,10 +75,10 @@ void EQSync::initialize()
 //-----------------------------------------------------------------------------
 void EQSync::cleanup()
 {
-	mPrevIn = {};
-	mPrevPrevIn = {};
-	mPrevOut = {};
-	mPrevPrevOut = {};
+	dfx::deallocate(mPrevIn);
+	dfx::deallocate(mPrevPrevIn);
+	dfx::deallocate(mPrevOut);
+	dfx::deallocate(mPrevPrevOut);
 }
 
 //-----------------------------------------------------------------------------------------

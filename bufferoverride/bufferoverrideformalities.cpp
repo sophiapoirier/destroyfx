@@ -149,9 +149,9 @@ void BufferOverride::initialize()
 //-------------------------------------------------------------------------
 void BufferOverride::cleanup()
 {
-	mBuffers = {};
-	mAudioOutputValues = {};
-	mDecayFilters.fill({});
+	dfx::deallocate(mBuffers);
+	dfx::deallocate(mAudioOutputValues);
+	std::ranges::for_each(mDecayFilters, [](auto& filters){ dfx::deallocate(filters); });
 	mCurrentDecayFilters = mPrevDecayFilters = {};
 }
 

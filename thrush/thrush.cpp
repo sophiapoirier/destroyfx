@@ -129,8 +129,8 @@ void Thrush::initialize()
 //-------------------------------------------------------------------------
 void Thrush::cleanup()
 {
-	mDelayBuffer = {};
-	mDelayBuffer2 = {};
+	dfx::deallocate(mDelayBuffer);
+	dfx::deallocate(mDelayBuffer2);
 }
 
 //-------------------------------------------------------------------------

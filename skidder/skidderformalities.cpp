@@ -116,10 +116,10 @@ void Skidder::initialize()
 //-----------------------------------------------------------------------------------------
 void Skidder::cleanup()
 {
-	mInputAudio = {};
-	mOutputAudio = {};
-	mEffectualInputAudioBuffers = {};
-	mAsymmetricalInputAudioBuffer = {};
+	dfx::deallocate(mInputAudio);
+	dfx::deallocate(mOutputAudio);
+	dfx::deallocate(mEffectualInputAudioBuffers);
+	dfx::deallocate(mAsymmetricalInputAudioBuffer);
 
 	mCrossover.reset();
 }

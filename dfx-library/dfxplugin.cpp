@@ -370,17 +370,17 @@ void DfxPlugin::do_cleanup()
 #endif
 
 #if TARGET_PLUGIN_USES_DSPCORE
-	mDSPCores.clear();
+	dfx::deallocate(mDSPCores);
 	#ifdef TARGET_API_AUDIOUNIT
 	mAsymmetricalInputBufferList.Deallocate();
 	#else
-	mAsymmetricalInputAudioBuffer = {};
+	dfx::deallocate(mAsymmetricalInputAudioBuffer);
 	#endif
 #endif
 
 #ifdef TARGET_API_AUDIOUNIT
-	mInputAudioStreams_au = {};
-	mOutputAudioStreams_au = {};
+	dfx::deallocate(mInputAudioStreams_au);
+	dfx::deallocate(mOutputAudioStreams_au);
 #else
 	mAudioRenderThreadID = {};
 #endif
@@ -982,11 +982,11 @@ bool DfxPlugin::loadpreset(size_t inPresetIndex) noexcept DFX_RT_ATTR
 	}
 
 #ifdef TARGET_API_VST
-	// XXX this needs to be done before calls to setparameter(), cuz setparameter will 
-	// call update_parameter(), which will call setpresetparameter() using getProgram() 
-	// for the program index to set parameter values, which means that the currently 
-	// selected program will have its parameter values overwritten by those of the 
-	// program currently being loaded, unless we do this first
+	// XXX this needs to be done before calls to setparameter(), because setparameter
+	// will call update_parameter(), which will call setpresetparameter() using
+	// getProgram() for the program index to set parameter values, which means that
+	// the currently selected program will have its parameter values overwritten by
+	// those of the program currently being loaded, unless we do this first
 	DFX_RT_UNSAFE(TARGET_API_BASE_CLASS::setProgram(static_cast<VstInt32>(inPresetIndex)));
 #endif
 

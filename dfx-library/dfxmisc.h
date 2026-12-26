@@ -186,6 +186,16 @@ void ReverseBytes(TriviallySerializable auto& ioData) noexcept
 	ReverseBytes(std::span(&ioData, 1));
 }
 
+//-----------------------------------------------------------------------------
+// the closest that std::vector can get to actually guaranteeing deallocation of its underlying storage
+// (its clear method will not deallocate, and following it with shrink_to_fit may deallocate) 
+template <typename T, typename Alloc>
+void deallocate(std::vector<T, Alloc>& ioContainer)
+{
+	std::decay_t<decltype(ioContainer)> empty;
+	ioContainer.swap(empty);
+}
+
 std::string ToLower(std::string_view inText);
 // same as the nonstandard strlcpy() function
 size_t StrLCpy(char* dst, std::string_view src, size_t maxlen);

@@ -111,11 +111,11 @@ void RMSBuddy::Cleanup()
 	mNotificationThread.reset();
 	mChannelParameterNotifications.clear();
 
-	mAverageRMS = {};
-	mTotalSquaredCollection = {};
-	mAbsolutePeak = {};
-	mContinualRMS = {};
-	mContinualPeak = {};
+	mAverageRMS.clear();
+	mTotalSquaredCollection.clear();
+	mAbsolutePeak.clear();
+	mContinualRMS.clear();
+	mContinualPeak.clear();
 }
 
 //-----------------------------------------------------------------------------------------

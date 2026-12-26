@@ -25,6 +25,8 @@ To contact the author, use the contact form at http://destroyfx.org
 #include <cassert>
 #include <cmath>
 
+#include "dfxmisc.h"
+
 
 // this macro does boring entry point stuff for us
 DFX_EFFECT_ENTRY(Monomaker)
@@ -103,7 +105,7 @@ void Monomaker::initialize()
 //-----------------------------------------------------------------------------------------
 void Monomaker::cleanup()
 {
-	mAsymmetricalInputAudioBuffer = {};
+	dfx::deallocate(mAsymmetricalInputAudioBuffer);
 }
 
 //-----------------------------------------------------------------------------------------

@@ -170,14 +170,14 @@ void Scrubby::initialize()
 //-----------------------------------------------------------------------------
 void Scrubby::cleanup()
 {
-	mAudioBuffers = {};
-	mReadPos = {};
-	mReadStep = {};
-	mPortamentoStep = {};
-	mMoveCount = {};
-	mSeekCount = {};
-	mNeedResync = {};
-	mHighpassFilters = {};
+	dfx::deallocate(mAudioBuffers);
+	dfx::deallocate(mReadPos);
+	dfx::deallocate(mReadStep);
+	dfx::deallocate(mPortamentoStep);
+	dfx::deallocate(mMoveCount);
+	dfx::deallocate(mSeekCount);
+	dfx::deallocate(mNeedResync);
+	dfx::deallocate(mHighpassFilters);
 }
 
 //-------------------------------------------------------------------------

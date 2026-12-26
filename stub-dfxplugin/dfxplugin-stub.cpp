@@ -33,6 +33,8 @@ This is a template for making a DfxPlugin.
 #include <algorithm>
 #include <cmath>
 
+#include "dfxmisc.h"
+
 
 #pragma mark base initializations
 
@@ -133,7 +135,7 @@ void DfxStub::initialize()
 // clean up stuff that is only necessary for audio processing here
 void DfxStub::cleanup()
 {
-	buffers = {};
+	dfx::deallocate(buffers);
 }
 #endif  // !TARGET_PLUGIN_USES_DSPCORE
 

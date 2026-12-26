@@ -143,12 +143,12 @@ void RezSynth::initialize()
 //-----------------------------------------------------------------------------------------
 void RezSynth::cleanup()
 {
-	mPrevOutValue = {};
-	mPrevPrevOutValue = {};
-	mPrevInValue = {};
-	mPrevPrevInValue = {};
+	dfx::deallocate(mPrevOutValue);
+	dfx::deallocate(mPrevPrevOutValue);
+	dfx::deallocate(mPrevInValue);
+	dfx::deallocate(mPrevPrevInValue);
 
-	std::ranges::fill(mLowpassGateFilters, decltype(mLowpassGateFilters)::value_type{});
+	std::ranges::for_each(mLowpassGateFilters, [](auto& filters){ dfx::deallocate(filters); });
 }
 
 //-----------------------------------------------------------------------------------------
