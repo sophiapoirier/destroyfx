@@ -66,20 +66,6 @@ true;
 //-----------------------------------------------------------------------------
 
 //-----------------------------------------------------------------------------
-template <std::unsigned_integral OutputT = size_t, std::signed_integral InputT>
-constexpr OutputT ToIndex(InputT inValue) noexcept DFX_RT_ATTR
-{
-	return static_cast<OutputT>(std::max(inValue, InputT(0)));
-}
-
-//-----------------------------------------------------------------------------
-template <std::unsigned_integral OutputT = size_t>
-constexpr OutputT RoundToIndex(std::floating_point auto inValue) noexcept DFX_RT_ATTR
-{
-	return ToIndex<OutputT>(std::llround(inValue));
-}
-
-//-----------------------------------------------------------------------------
 // fills the gap of a 32-bit int-returning flavor of std::lround or llround
 constexpr int IRound(std::floating_point auto inValue) noexcept DFX_RT_ATTR
 {
@@ -105,6 +91,28 @@ constexpr auto ToUnsigned(T inValue) noexcept DFX_RT_ATTR
 {
 	DFX_RT_ASSERT(inValue >= T(0));
 	return static_cast<std::make_unsigned_t<std::decay_t<T>>>(inValue);
+}
+
+//-----------------------------------------------------------------------------
+template <std::signed_integral T>
+constexpr auto ForceUnsigned(T inValue) noexcept DFX_RT_ATTR
+{
+	using DecayedT = std::decay_t<T>;
+	return static_cast<std::make_unsigned_t<DecayedT>>(std::max(inValue, DecayedT(0)));
+}
+
+//-----------------------------------------------------------------------------
+template <std::unsigned_integral OutputT = size_t, std::signed_integral InputT>
+constexpr OutputT ToIndex(InputT inValue) noexcept DFX_RT_ATTR
+{
+	return static_cast<OutputT>(ForceUnsigned(inValue));
+}
+
+//-----------------------------------------------------------------------------
+template <std::unsigned_integral OutputT = size_t>
+constexpr OutputT RoundToIndex(std::floating_point auto inValue) noexcept DFX_RT_ATTR
+{
+	return ToIndex<OutputT>(std::llround(inValue));
 }
 
 //-----------------------------------------------------------------------------

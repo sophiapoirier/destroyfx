@@ -206,10 +206,14 @@ DGColor DGColor::getSystem(System inSystemColorID)
 //-----------------------------------------------------------------------------
 std::string dfx::GetNameForMIDINote(int inMidiNote)
 {
+	if (inMidiNote < 0)
+	{
+		return {};
+	}
 	constexpr auto keyNames = std::to_array({ "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" });
 	constexpr int kNumNotesInOctave = static_cast<int>(keyNames.size());
 	static_assert(kNumNotesInOctave == 12);
-	auto const keyNameIndex = inMidiNote % kNumNotesInOctave;
+	auto const keyNameIndex = static_cast<size_t>(inMidiNote % kNumNotesInOctave);
 	auto const octaveNumber = (inMidiNote / kNumNotesInOctave) - 1;
 	return std::string(keyNames[keyNameIndex]) + " " + std::to_string(octaveNumber);
 }

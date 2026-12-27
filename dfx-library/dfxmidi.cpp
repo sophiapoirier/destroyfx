@@ -366,6 +366,10 @@ void DfxMidi::heedEvents(size_t inEventIndex, float inVelocityCurve, float inVel
 		case kStatus_NoteOn:
 		{
 			auto const currentNote = event.mByte1;
+			if (!noteIsValid(currentNote))
+			{
+				break;
+			}
 
 			insertNote(currentNote);
 
@@ -408,6 +412,10 @@ void DfxMidi::heedEvents(size_t inEventIndex, float inVelocityCurve, float inVel
 		case kStatus_NoteOff:
 		{
 			auto const currentNote = event.mByte1;
+			if (!noteIsValid(currentNote))
+			{
+				break;
+			}
 			removeNote(currentNote);
 			if (!isLegatoMode())
 			{
@@ -594,6 +602,11 @@ void DfxMidi::postprocessEnvelope(MusicNote& inNote) noexcept DFX_RT_ATTR
 // TODO: should this accommodate the legato voice?
 void DfxMidi::processSmoothingOutputSample(std::span<float* const> outAudio, size_t inNumFrames, int inMidiNote) noexcept DFX_RT_ATTR
 {
+	if (!noteIsValid(inMidiNote))
+	{
+		return;
+	}
+
 	auto& noteAudio = mNoteAudioTable[inMidiNote];
 	DFX_RT_ASSERT(outAudio.size() == noteAudio.mLastOutValue.size());
 	auto& smoothSamples = noteAudio.mSmoothSamples;
@@ -619,6 +632,11 @@ void DfxMidi::processSmoothingOutputSample(std::span<float* const> outAudio, siz
 // TODO: should this accommodate the legato voice?
 void DfxMidi::processSmoothingOutputBuffer(std::span<float* const> outAudio, size_t inNumFrames, int inMidiNote) noexcept DFX_RT_ATTR
 {
+	if (!noteIsValid(inMidiNote))
+	{
+		return;
+	}
+
 	auto& noteAudio = mNoteAudioTable[inMidiNote];
 	DFX_RT_ASSERT(outAudio.size() == noteAudio.mTails.size());
 	auto& smoothSamples = noteAudio.mSmoothSamples;

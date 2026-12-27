@@ -449,7 +449,7 @@ dfx::StatusCode Turntablist::dfx_GetPropertyInfo(dfx::PropertyID inPropertyID,
 			}
 			auto const aliasResult = createAudioFileAlias();
 			AUSDK_Require(aliasResult, aliasResult ? noErr : aliasResult.error());
-			outDataSize = GetAliasSize(aliasResult->get());
+			outDataSize = dfx::math::ForceUnsigned(GetAliasSize(aliasResult->get()));
 			outFlags = dfx::kPropertyFlag_Readable | dfx::kPropertyFlag_Writable;
 			return dfx::kStatus_NoError;
 		}
@@ -478,7 +478,7 @@ dfx::StatusCode Turntablist::dfx_GetProperty(dfx::PropertyID inPropertyID,
 			}
 			auto const aliasResult = createAudioFileAlias();
 			AUSDK_Require(aliasResult, aliasResult ? noErr : aliasResult.error());
-			std::memcpy(outData, *aliasResult->get(), GetAliasSize(aliasResult->get()));
+			std::memcpy(outData, *aliasResult->get(), dfx::math::ForceUnsigned(GetAliasSize(aliasResult->get())));
 			return dfx::kStatus_NoError;
 		}
 
@@ -670,6 +670,7 @@ OSStatus Turntablist::loadAudioFile(FSRef const& inFileRef)
 	SInt64 audioFileNumFrames = 0;
 	UInt32 dataSize = sizeof(audioFileNumFrames);
 	AUSDK_Require_noerr(ExtAudioFileGetProperty(audioFileRef, kExtAudioFileProperty_FileLengthFrames, &dataSize, &audioFileNumFrames));
+	AUSDK_Require(audioFileNumFrames >= 0, kAudioUnitErr_InvalidFile);
 
 	AudioStreamBasicDescription audioFileStreamFormat {};
 	dataSize = sizeof(audioFileStreamFormat);
@@ -680,7 +681,7 @@ OSStatus Turntablist::loadAudioFile(FSRef const& inFileRef)
 
 	std::unique_lock guard(m_AudioFileLock);
 
-	m_bAudioFileHasBeenLoaded = false;	// XXX cuz we're about to possibly re-allocate the audio buffer and invalidate what might already be there
+	m_bAudioFileHasBeenLoaded = false;	// XXX because we are about to possibly re-allocate the audio buffer and invalidate what might already be there
 
 	m_auBufferList.Allocate(clientStreamFormat, static_cast<UInt32>(audioFileNumFrames));
 	auto& abl = m_auBufferList.PrepareBuffer(clientStreamFormat, static_cast<UInt32>(audioFileNumFrames));
