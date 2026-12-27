@@ -220,9 +220,6 @@ std::string SanitizeNumericalInput(std::string_view inText);
 bool LaunchURL(std::string_view inURL);
 bool LaunchDocumentation();
 
-// perform some platform fixups for the GUI library
-void InitGUI();
-
 template <typename T>
 requires std::is_arithmetic_v<T>
 std::optional<T> StringToNumber(std::string_view inText)

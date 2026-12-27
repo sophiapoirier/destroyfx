@@ -1,7 +1,7 @@
 /*------------------------------------------------------------------------
 Destroy FX Library is a collection of foundation code 
 for creating audio processing plug-ins.  
-Copyright (C) 2002-2025  Sophia Poirier
+Copyright (C) 2002-2026  Sophia Poirier
 
 This file is part of the Destroy FX Library (version 1.0).
 
@@ -177,15 +177,9 @@ DGColor DGColor::getSystem(System inSystemColorID)
 			return fromNSColorProperty(DFX_SELECTOR(controlAccentColor)).value_or(DGColor(0, 122, 255));
 		case System::AccentPressed:
 #if TARGET_OS_MAC
-			if (@available(macOS 10_14, *))
+			if (auto const color = fromNSColor([[NSColor controlAccentColor] colorWithSystemEffect:NSColorSystemEffectPressed]))
 			{
-				#if (MAC_OS_X_VERSION_MAX_ALLOWED <= MAC_OS_X_VERSION_10_13_4)
-				constexpr NSInteger NSColorSystemEffectPressed = 1;
-				#endif
-				if (auto const color = fromNSColor([[NSColor controlAccentColor] colorWithSystemEffect:NSColorSystemEffectPressed]))
-				{
-					return *color;
-				}
+				return *color;
 			}
 #endif
 			return DGColor(0.000000179f, 0.437901825f, 0.919842184f);
@@ -368,18 +362,7 @@ bool dfx::LaunchDocumentation()
 				auto const bundleURL = dfx::MakeUniqueCFType(CFBundleCopyBundleURL(pluginBundleRef));
 				if (bundleURL)
 				{
-					if (AHRegisterHelpBookWithURL)  // available starting in Mac OS X 10.6
-					{
-						helpBookRegistered = (AHRegisterHelpBookWithURL(bundleURL.get()) == noErr);
-					}
-					else
-					{
-						FSRef bundleRef {};
-						if (CFURLGetFSRef(bundleURL.get(), &bundleRef))
-						{
-							helpBookRegistered = (AHRegisterHelpBook(&bundleRef) == noErr);
-						}
-					}
+					helpBookRegistered = (AHRegisterHelpBookWithURL(bundleURL.get()) == noErr);
 				}
 			}
 		#endif
@@ -402,23 +385,4 @@ bool dfx::LaunchDocumentation()
 #endif  // TARGET_OS_MAC
 
 	return false;
-}
-
-//-----------------------------------------------------------------------------
-void dfx::InitGUI()
-{
-#if TARGET_OS_MAC
-	static_assert((MAC_OS_X_VERSION_MIN_REQUIRED <= MAC_OS_X_VERSION_10_15) || TARGET_CPU_ARM64, "this workaround can be retired");
-	auto const processInfo = [NSProcessInfo processInfo];
-	if ([processInfo respondsToSelector:@selector(operatingSystemVersion)])
-	{
-		auto const systemVersion = processInfo.operatingSystemVersion;
-		if ((systemVersion.majorVersion == 10) && (systemVersion.minorVersion == 15))
-		{
-			// workaround for macOS 10.15 bug causing aliased text to render doubled/smeared
-			// https://github.com/steinbergmedia/vstgui/issues/141
-			VSTGUI::getPlatformFactory().asMacFactory()->setUseAsynchronousLayerDrawing(false);
-		}
-	}
-#endif
 }

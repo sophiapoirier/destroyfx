@@ -122,7 +122,6 @@ DfxGuiEditor::DfxGuiEditor(DGEditorListenerInstance inInstance)
 #else
 	#error "implementation needed"
 #endif
-		dfx::InitGUI();
 
 		static auto const originalCheckDefaultValueEventFunc = VSTGUI::CControl::CheckDefaultValueEventFunc;
 		VSTGUI::CControl::CheckDefaultValueEventFunc = [](VSTGUI::CControl* inControl, VSTGUI::MouseDownEvent& ioEvent)
@@ -591,7 +590,7 @@ OSStatus DfxGuiEditor::SendAUParameterEvent(AudioUnitParameterID inParameterID, 
 {
 	AUSDK_Require(dfxgui_GetEffectInstance(), kAudioUnitErr_Uninitialized);
 
-	AudioUnitEvent paramEvent = {};
+	AudioUnitEvent paramEvent {};
 	paramEvent.mEventType = inEventType;
 	paramEvent.mArgument.mParameter = dfxgui_MakeAudioUnitParameter(inParameterID);
 	return AUEventListenerNotify(getAUEventListener(), nullptr, &paramEvent);
