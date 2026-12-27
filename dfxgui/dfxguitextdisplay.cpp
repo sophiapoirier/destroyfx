@@ -1,7 +1,7 @@
 /*------------------------------------------------------------------------
 Destroy FX Library is a collection of foundation code
 for creating audio processing plug-ins.
-Copyright (C) 2002-2024  Sophia Poirier
+Copyright (C) 2002-2026  Sophia Poirier
 
 This file is part of the Destroy FX Library (version 1.0).
 
@@ -351,7 +351,7 @@ std::string DGTextDisplay::valueToTextProc_LinearToDb(float inValue, DGTextDispl
 	auto const singleDigitPrecision = inTextDisplay.getPrecisionIfCustomizedOr(2);
 	int const precisionOffset = (decibelMagnitude >= 100.f) ? -2 : ((decibelMagnitude >= 10.f) ? -1 : 0);
 	auto const precision = std::max(singleDigitPrecision + precisionOffset, 0);
-	float const positiveThreshold = 1.f / std::pow(10.f, singleDigitPrecision);
+	float const positiveThreshold = 1.f / std::pow(10.f, static_cast<float>(singleDigitPrecision));
 	auto const prefix = (decibelValue >= positiveThreshold) ? "+" : "";
 	std::array<char, DGTextDisplay::kTextMaxLength> text {};
 	[[maybe_unused]] auto const printCount = std::snprintf(text.data(), text.size(), "%s%.*f",

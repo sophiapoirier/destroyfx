@@ -92,7 +92,7 @@ auto log_safe(T inValue) noexcept DFX_RT_ATTR
 static auto CreateCFStringWithStringView(std::string_view inText) noexcept
 {
 	return dfx::MakeUniqueCFType(CFStringCreateWithBytes(kCFAllocatorDefault, reinterpret_cast<UInt8 const*>(inText.data()), 
-														 inText.length(), DfxParam::kDefaultCStringEncoding, false));
+														 std::ssize(inText), DfxParam::kDefaultCStringEncoding, false));
 }
 #endif
 
@@ -245,7 +245,7 @@ void DfxParam::setusevaluestrings(bool inMode)
 	if (inMode)
 	{
 		// determine how many items there are in the array from the parameter value range
-		auto const numAllocatedValueStrings = getmax_i() - getmin_i() + 1;
+		auto const numAllocatedValueStrings = dfx::math::ForceUnsigned(getmax_i() - getmin_i() + 1);
 		mValueStrings.resize(numAllocatedValueStrings);
 
 	#ifdef TARGET_API_AUDIOUNIT

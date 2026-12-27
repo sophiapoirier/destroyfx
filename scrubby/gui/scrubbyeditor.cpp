@@ -1,5 +1,5 @@
 /*------------------------------------------------------------------------
-Copyright (C) 2002-2025  Sophia Poirier
+Copyright (C) 2002-2026  Sophia Poirier
 
 This file is part of Scrubby.
 
@@ -444,32 +444,32 @@ void ScrubbyEditor::OpenEditor()
 
 	// transpose all of the pitch constraint notes down one semitone
 	pos.set(kTransposeDownButtonX, kTransposeDownButtonY, transposeDownButtonImage->getWidth(), transposeDownButtonImage->getHeight() / 2);
-	mNotesButtons[kNotes_Down] = emplaceControl<DGButton>(this, pos, transposeDownButtonImage, 2, DGButton::Mode::Momentary);
+	mNotesButtons[kNotes_Down] = emplaceControl<DGButton>(this, pos, transposeDownButtonImage, 2uz, DGButton::Mode::Momentary);
 	mNotesButtons[kNotes_Down]->setUserProcedure(std::bind_front(keyboardMacroProc, kNotes_Down));
 
 	// transpose all of the pitch constraint notes up one semitone
 	pos.set(kTransposeUpButtonX, kTransposeUpButtonY, transposeUpButtonImage->getWidth(), transposeUpButtonImage->getHeight() / 2);
-	mNotesButtons[kNotes_Up] = emplaceControl<DGButton>(this, pos, transposeUpButtonImage, 2, DGButton::Mode::Momentary);
+	mNotesButtons[kNotes_Up] = emplaceControl<DGButton>(this, pos, transposeUpButtonImage, 2uz, DGButton::Mode::Momentary);
 	mNotesButtons[kNotes_Up]->setUserProcedure(std::bind_front(keyboardMacroProc, kNotes_Up));
 
 	// turn on the pitch constraint notes that form a major chord
 	pos.set(kMajorChordButtonX, kMajorChordButtonY, majorChordButtonImage->getWidth(), majorChordButtonImage->getHeight() / 2);
-	mNotesButtons[kNotes_Major] = emplaceControl<DGButton>(this, pos, majorChordButtonImage, 2, DGButton::Mode::Momentary);
+	mNotesButtons[kNotes_Major] = emplaceControl<DGButton>(this, pos, majorChordButtonImage, 2uz, DGButton::Mode::Momentary);
 	mNotesButtons[kNotes_Major]->setUserProcedure(std::bind_front(keyboardMacroProc, kNotes_Major));
 
 	// turn on the pitch constraint notes that form a minor chord
 	pos.set(kMinorChordButtonX, kMinorChordButtonY, minorChordButtonImage->getWidth(), minorChordButtonImage->getHeight() / 2);
-	mNotesButtons[kNotes_Minor] = emplaceControl<DGButton>(this, pos, minorChordButtonImage, 2, DGButton::Mode::Momentary);
+	mNotesButtons[kNotes_Minor] = emplaceControl<DGButton>(this, pos, minorChordButtonImage, 2uz, DGButton::Mode::Momentary);
 	mNotesButtons[kNotes_Minor]->setUserProcedure(std::bind_front(keyboardMacroProc, kNotes_Minor));
 
 	// turn on all pitch constraint notes
 	pos.set(kAllNotesButtonX, kAllNotesButtonY, allNotesButtonImage->getWidth(), allNotesButtonImage->getHeight() / 2);
-	mNotesButtons[kNotes_All] = emplaceControl<DGButton>(this, pos, allNotesButtonImage, 2, DGButton::Mode::Momentary);
+	mNotesButtons[kNotes_All] = emplaceControl<DGButton>(this, pos, allNotesButtonImage, 2uz, DGButton::Mode::Momentary);
 	mNotesButtons[kNotes_All]->setUserProcedure(std::bind_front(keyboardMacroProc, kNotes_All));
 
 	// turn off all pitch constraint notes
 	pos.set(kNoneNotesButtonX, kNoneNotesButtonY, noneNotesButtonImage->getWidth(), noneNotesButtonImage->getHeight() / 2);
-	mNotesButtons[kNotes_None] = emplaceControl<DGButton>(this, pos, noneNotesButtonImage, 2, DGButton::Mode::Momentary);
+	mNotesButtons[kNotes_None] = emplaceControl<DGButton>(this, pos, noneNotesButtonImage, 2uz, DGButton::Mode::Momentary);
 	mNotesButtons[kNotes_None]->setUserProcedure(std::bind_front(keyboardMacroProc, kNotes_None));
 
 

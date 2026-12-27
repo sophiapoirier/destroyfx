@@ -66,10 +66,10 @@ void DGButton::draw(VSTGUI::CDrawContext* inContext)
 {
 	if (auto const image = getDrawBackground())
 	{
-		long const xoff = (mDrawMomentaryState && mMouseIsDown) ? (std::lround(image->getWidth()) / 2) : 0;
-		long const yoff = getValue_i() * (std::lround(image->getHeight()) / dfx::math::ToSigned(getNumStates()));
+		VSTGUI::CCoord const xoff = (mDrawMomentaryState && mMouseIsDown) ? (std::lround(image->getWidth()) / 2) : 0;
+		VSTGUI::CCoord const yoff = getValue_i() * (std::lround(image->getHeight()) / dfx::math::ToSigned(getNumStates()));
 
-		image->draw(inContext, getViewSize(), VSTGUI::CPoint(xoff, yoff));
+		image->draw(inContext, getViewSize(), {xoff, yoff});
 	}
 
 #ifdef TARGET_API_RTAS
@@ -559,7 +559,7 @@ DGValueSpot::DGValueSpot(DfxGuiEditor*		inOwnerEditor,
 						 dfx::ParameterID	inParameterID, 
 						 DGRect const&		inRegion, 
 						 DGImage*			inImage, 
-						 double				inValue)
+						 float				inValue)
 :	DGControl<VSTGUI::CControl>(inRegion, inOwnerEditor, dfx::ParameterID_ToVST(inParameterID), inImage), 
 	mValueToSet(inOwnerEditor->dfxgui_ContractParameterValue(inParameterID, inValue))
 {

@@ -644,7 +644,7 @@ OSStatus Turntablist::resolveAudioFileAlias(AliasHandle inAlias)
 {
 	FSRef audioFileRef {};
 	Boolean wasChanged {};
-	auto status = FSResolveAlias(nullptr, inAlias, &audioFileRef, &wasChanged);
+	OSStatus status = FSResolveAlias(nullptr, inAlias, &audioFileRef, &wasChanged);
 	if (status == noErr)
 	{
 		status = loadAudioFile(audioFileRef);

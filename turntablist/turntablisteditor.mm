@@ -486,7 +486,7 @@ void TurntablistEditor::OpenEditor()
 	button->setHelpText(helpText.get());
 
 	pos.set(kMidiResetX, kMidiResetY, onOffButtonImage->getWidth(), onOffButtonImage->getHeight() / 2);
-	button = emplaceControl<DGButton>(this, pos, onOffButtonImage, 2, DGButton::Mode::Momentary);
+	button = emplaceControl<DGButton>(this, pos, onOffButtonImage, 2uz, DGButton::Mode::Momentary);
 	button->setUserProcedure([this](long inValue)
 	{
 		if (inValue != 0)
@@ -499,7 +499,7 @@ void TurntablistEditor::OpenEditor()
 	button->setHelpText(helpText.get());
 
 	pos.set(kAboutSplashX, kAboutSplashY, kAboutSplashWidth, kAboutSplashHeight);
-	button = emplaceControl<DGButton>(this, pos, nullptr, 2, DGButton::Mode::Increment);
+	button = emplaceControl<DGButton>(this, pos, nullptr, 2uz, DGButton::Mode::Increment);
 	button->setUserProcedure(std::bind_front(&TurntablistAboutButtonProc));
 	//button->setHelpText(CFSTR("click here to go to the "PLUGIN_CREATOR_NAME_STRING" web site"));
 	helpText.reset(CFCopyLocalizedStringFromTableInBundle(CFSTR("click here to go to the Destroy FX web site"), 
@@ -507,7 +507,7 @@ void TurntablistEditor::OpenEditor()
 	button->setHelpText(helpText.get());
 
 	pos.set(kHelpX, kHelpY, helpButtonImage->getWidth(), helpButtonImage->getHeight() / 2);
-	button = emplaceControl<DGButton>(this, pos, helpButtonImage, 2, DGButton::Mode::Momentary);
+	button = emplaceControl<DGButton>(this, pos, helpButtonImage, 2uz, DGButton::Mode::Momentary);
 	button->setUserReleaseProcedure(std::bind(&dfx::LaunchDocumentation), true);
 	helpText.reset(CFCopyLocalizedStringFromTableInBundle(CFSTR("view the full manual"), 
 					CFSTR("Localizable"), pluginBundleRef, CFSTR("pop-up help text for the Help button")));

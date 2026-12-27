@@ -618,7 +618,7 @@ void DfxMidi::processSmoothingOutputSample(std::span<float* const> outAudio, siz
 		for (size_t sampleIndex = 0; (sampleIndex < inNumFrames) && (smoothSamples > 0); sampleIndex++)
 		{
 			// add the latest sample to the output collection, scaled by the note envelope and user gain
-			auto outputFadeScalar = static_cast<float>(smoothSamples * mStolenNoteFadeStep);
+			auto outputFadeScalar = static_cast<float>(smoothSamples) * mStolenNoteFadeStep;
 			outputFadeScalar = outputFadeScalar * outputFadeScalar * outputFadeScalar;
 			outAudio[channelIndex][sampleIndex] += lastOutValue * outputFadeScalar;
 			smoothSamples--;

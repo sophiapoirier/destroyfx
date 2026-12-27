@@ -3072,7 +3072,7 @@ DGButton* DfxGuiEditor::CreateMidiLearnButton(VSTGUI::CCoord inXpos, VSTGUI::CCo
 DGButton* DfxGuiEditor::CreateMidiResetButton(VSTGUI::CCoord inXpos, VSTGUI::CCoord inYpos, DGImage* inImage)
 {
 	DGRect const pos(inXpos, inYpos, inImage->getWidth(), inImage->getHeight() / 2);
-	mMidiResetButton = emplaceControl<DGButton>(this, pos, inImage, 2, DGButton::Mode::Momentary);
+	mMidiResetButton = emplaceControl<DGButton>(this, pos, inImage, 2uz, DGButton::Mode::Momentary);
 	mMidiResetButton->setUserProcedure([this](long inValue)
 	{
 		if (inValue != 0)

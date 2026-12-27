@@ -25,7 +25,6 @@ To contact the author, use the contact form at http://destroyfx.org
 #include <cmath>
 #include <numeric>
 
-#include "dfxmath.h"
 #include "dfxmisc.h"
 
 
@@ -104,7 +103,7 @@ Thrush::Thrush(TARGET_API_BASE_INSTANCE_TYPE inInstance)
 	addchannelconfig(2, 2);  // stereo in / stereo out
 	//addchannelconfig(1, 2);  // it's okay to feed both inputs with the same signal
 
-	settailsize_samples(dfx::math::ToUnsigned(kDelayBufferSize));
+	settailsize_samples(kDelayBufferSize);
 
 	mCurrentTempoBPS = getparameter_f(kTempo) / 60.;
 
@@ -346,8 +345,8 @@ void Thrush::processaudio(std::span<float const* const> inAudio, std::span<float
 		// update the delay position(s) (this is done every sample in case LFOs are active)
 		auto const delayedPosition = [this](auto const& delayOffset) DFX_RT_LAMBDA
 		{
-			auto const delayOffset_i = static_cast<long>(delayOffset.getValue() + DfxParam::kIntegerPadding);
-			return (mInputPosition - delayOffset_i + kDelayBufferSize) % kDelayBufferSize;
+			auto const delayOffset_i = static_cast<size_t>(delayOffset.getValue() + DfxParam::kIntegerPadding);
+			return ((mInputPosition + kDelayBufferSize) - delayOffset_i) % kDelayBufferSize;
 		};
 		auto const delayPosition = delayedPosition(mDelayOffset);
 		auto const delayPosition2 = delayedPosition(mDelayOffset2);

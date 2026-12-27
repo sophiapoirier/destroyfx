@@ -1,5 +1,5 @@
 /*------------------------------------------------------------------------
-Copyright (C) 2001-2025  Tom Murphy 7 and Sophia Poirier
+Copyright (C) 2001-2026  Tom Murphy 7 and Sophia Poirier
 
 This file is part of Transverb.
 
@@ -424,7 +424,7 @@ void TransverbEditor::OpenEditor()
 
 	// randomize button
 	pos.set(kRandomButtonX, kButtonY, randomizeButtonImage->getWidth(), randomizeButtonImage->getHeight() / 2);
-	auto const button = emplaceControl<DGButton>(this, pos, randomizeButtonImage, 2, DGButton::Mode::Momentary);
+	auto const button = emplaceControl<DGButton>(this, pos, randomizeButtonImage, 2uz, DGButton::Mode::Momentary);
 	button->setUserProcedure(std::bind(&TransverbEditor::randomizeparameters, this, true));
 
 	// speed mode buttons

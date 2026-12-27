@@ -1,5 +1,5 @@
 /*------------------------------------------------------------------------
-Copyright (C) 2021-2022  Tom Murphy 7 and Sophia Poirier
+Copyright (C) 2021-2026  Tom Murphy 7 and Sophia Poirier
 
 This file is part of Buffer Override.
 
@@ -199,8 +199,8 @@ void BufferOverrideView::draw(VSTGUI::CDrawContext *ctx) {
   // Place boxes in float space but round to integer coordinates
   // since we leave some thin pixel borders.
   for (CCoord xpos = MARGIN_HORIZ; xpos < width; xpos += majorbox_width) {
-    const auto ixpos = std::lround(xpos);
-    const auto majw = std::lround(xpos + majorbox_width - xpos);
+    const auto ixpos = std::round(xpos);
+    const auto majw = std::round(xpos + majorbox_width - xpos);
 
     DrawBox(ixpos, MARGIN_TOP, majw, majorbox_height, color_lite);
 
@@ -209,10 +209,10 @@ void BufferOverrideView::draw(VSTGUI::CDrawContext *ctx) {
     const CCoord xend = majw - xstart;
     // TODO: reflect that a fractional minibuffer extends the final one
     for (CCoord nxpos = xstart; nxpos < xend; nxpos += minorbox_width) {
-      const auto inxpos = std::lround(nxpos);
+      const auto inxpos = std::round(nxpos);
       const auto minw =
-        std::lround((std::round(nxpos + minorbox_width) - std::round(nxpos)) *
-                    MinibufferPortion(first));
+        std::round((std::round(nxpos + minorbox_width) - std::round(nxpos)) *
+                   MinibufferPortion(first));
 
       // Clip the width of the last minibuffer.
       // We can reuse the right margin by overlapping it with the
@@ -224,9 +224,10 @@ void BufferOverrideView::draw(VSTGUI::CDrawContext *ctx) {
                                         decay_shape, random_engine);
       const auto decayed_height = std::round(minorbox_height * decay);
       const auto ypos = MARGIN_TOP + 2 + (minorbox_height - decayed_height);
+      constexpr CCoord spacer = 1;
       DrawFilledBox(ixpos + inxpos, ypos,
                     // leave space between boxes
-                    std::max(w - 1, 1L), decayed_height,
+                    std::max(w - spacer, spacer), decayed_height,
                     first ? color_lite : color_med);
 
       first = false;

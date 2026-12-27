@@ -89,9 +89,9 @@ public:
 
 private:
 	static constexpr size_t kPresetCount = 16;
-	static constexpr long kDelaySamplesMin = 1;
-	static constexpr long kDelaySamplesMax = 128;
-	static constexpr long kDelayBufferSize = kDelaySamplesMax * 2;
+	static constexpr size_t kDelaySamplesMin = 1;
+	static constexpr size_t kDelaySamplesMax = 128;
+	static constexpr size_t kDelayBufferSize = kDelaySamplesMax * 2;
 	static constexpr double kLFORateMin = 0.09;
 	static constexpr double kLFORateMax = 21.;
 	static constexpr double kLFO2DepthMin = 1.;
@@ -127,12 +127,12 @@ private:
 	ThrushLFO mLFO1, mLFO2, mLFO1_2, mLFO2_2;
 
 	// these track the input and delay buffer positions
-	long mInputPosition {};
+	size_t mInputPosition {};
 	// TODO: smoothing the delay position offsets is a bit overkill because it is only really LFO
 	// discontinuity points that need smoothing, and this approach causes all LFO movement to lag
 	dfx::SmoothedValue<double> mDelayOffset {}, mDelayOffset2 {};
 #if THRUSH_LFO_DISCONTINUITY_SMOOTHING
-	long mOldDelayPosition {}, mOldDelayPosition2 {};
+	size_t mOldDelayPosition {}, mOldDelayPosition2 {};
 #endif
 	std::vector<float> mDelayBuffer, mDelayBuffer2; // left and right channel delay buffers
 

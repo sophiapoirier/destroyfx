@@ -80,7 +80,7 @@ static dfx::IIRFilter::Coefficients CalculateCoefficients(dfx::IIRFilter::Filter
 #endif
 
 	dfx::IIRFilter::Coefficients coeff;
-	double b0 {};
+	float b0 {};
 
 	// calculate filter coefficients
 	switch (inFilterType)

@@ -711,7 +711,7 @@ OSStatus SaveAUStateToPresetFile_Bundle(AudioComponentInstance inAUComponentInst
 
 	// get the absolute maximum length that a file name can be
 	HFSUniStr255 const placeholderUniName = {};
-	size_t const maxUnicodeNameLength = sizeof(placeholderUniName.unicode) / sizeof(UniChar);
+	CFIndex const maxUnicodeNameLength = sizeof(placeholderUniName.unicode) / sizeof(UniChar);
 	// this is how much longer the file name will be after the AU preset file name extension is appended
 	CFIndex const presetFileNameExtensionLength = CFStringGetLength(kAUPresetFileNameExtension) + 1;  // +1 for the period before the extension
 	// this is the maximum allowable length of the preset file's name without the extension
