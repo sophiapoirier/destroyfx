@@ -32,6 +32,7 @@ These are some generally useful functions.
 #include <bit>
 #include <cassert>
 #include <concepts>
+#include <cstdlib>
 #include <cstring>
 #include <initializer_list>
 #include <memory>
